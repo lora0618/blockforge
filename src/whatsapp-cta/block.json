@@ -1,0 +1,79 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "blockforge/whatsapp-cta",
+  "version": "1.0.0",
+  "title": "WhatsApp CTA",
+  "category": "widgets",
+  "icon": "whatsapp",
+  "description": "Floating WhatsApp button with pulse animation and RTL position support",
+  "keywords": ["whatsapp", "cta", "contact", "chat", "floating"],
+  "textdomain": "blockforge",
+  "attributes": {
+    "whatsappNumber": {
+      "type": "string",
+      "default": "972549955666"
+    },
+    "message": {
+      "type": "string",
+      "default": "Hello! I'm interested in your services."
+    },
+    "messageHe": {
+      "type": "string",
+      "default": "שלום! אני מעוניין בשירותים שלכם."
+    },
+    "tooltipText": {
+      "type": "string",
+      "default": "Chat with us on WhatsApp"
+    },
+    "tooltipTextHe": {
+      "type": "string",
+      "default": "שוחח איתנו בווטסאפ"
+    },
+    "isRtl": {
+      "type": "boolean",
+      "default": false
+    },
+    "position": {
+      "type": "string",
+      "default": "bottom-right",
+      "enum": ["bottom-right", "bottom-left"]
+    },
+    "enablePulse": {
+      "type": "boolean",
+      "default": true
+    },
+    "buttonSize": {
+      "type": "string",
+      "default": "medium",
+      "enum": ["small", "medium", "large"]
+    },
+    "backgroundColor": {
+      "type": "string",
+      "default": "#25D366"
+    },
+    "showOnMobile": {
+      "type": "boolean",
+      "default": true
+    },
+    "showOnDesktop": {
+      "type": "boolean",
+      "default": true
+    },
+    "offsetBottom": {
+      "type": "number",
+      "default": 20
+    },
+    "offsetSide": {
+      "type": "number",
+      "default": 20
+    }
+  },
+  "supports": {
+    "html": false,
+    "multiple": false
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./editor.css",
+  "style": "file:./style.css"
+}

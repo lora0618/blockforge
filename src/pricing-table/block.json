@@ -1,0 +1,128 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "blockforge/pricing-table",
+  "version": "1.0.0",
+  "title": "Pricing Table",
+  "category": "widgets",
+  "icon": "cart",
+  "description": "Modern pricing table with RTL support and WhatsApp integration",
+  "keywords": ["pricing", "price", "table", "plan", "whatsapp"],
+  "textdomain": "blockforge",
+  "attributes": {
+    "plans": {
+      "type": "array",
+      "default": [
+        {
+          "id": "basic",
+          "title": "Basic",
+          "titleHe": "בסיסי",
+          "price": "4000",
+          "currency": "₪",
+          "features": [
+            "Up to 5 pages",
+            "Basic design",
+            "Mobile responsive",
+            "Contact form"
+          ],
+          "featuresHe": [
+            "עד 5 עמודים",
+            "עיצוב בסיסי",
+            "תאימות למובייל",
+            "טופס יצירת קשר"
+          ],
+          "highlighted": false
+        },
+        {
+          "id": "business",
+          "title": "Business",
+          "titleHe": "עסקי",
+          "price": "7500",
+          "currency": "₪",
+          "features": [
+            "Up to 15 pages",
+            "Custom design",
+            "SEO optimization",
+            "Social media integration",
+            "Analytics setup"
+          ],
+          "featuresHe": [
+            "עד 15 עמודים",
+            "עיצוב מותאם אישית",
+            "אופטימיזציה למנועי חיפוש",
+            "אינטגרציה עם רשתות חברתיות",
+            "הגדרת אנליטיקס"
+          ],
+          "highlighted": true
+        },
+        {
+          "id": "premium",
+          "title": "Premium",
+          "titleHe": "פרימיום",
+          "price": "12000",
+          "currency": "₪",
+          "features": [
+            "Unlimited pages",
+            "Premium design",
+            "Advanced SEO",
+            "E-commerce integration",
+            "Priority support",
+            "Maintenance package"
+          ],
+          "featuresHe": [
+            "עמודים ללא הגבלה",
+            "עיצוב פרימיום",
+            "SEO מתקדם",
+            "אינטגרציה עם חנות",
+            "תמיכה עדיפה",
+            "חבילת תחזוקה"
+          ],
+          "highlighted": false
+        }
+      ]
+    },
+    "whatsappNumber": {
+      "type": "string",
+      "default": "972549955666"
+    },
+    "ctaText": {
+      "type": "string",
+      "default": "Get Started"
+    },
+    "ctaTextHe": {
+      "type": "string",
+      "default": "התחל עכשיו"
+    },
+    "isRtl": {
+      "type": "boolean",
+      "default": false
+    },
+    "showCurrency": {
+      "type": "boolean",
+      "default": true
+    },
+    "showPerMonth": {
+      "type": "boolean",
+      "default": true
+    },
+    "backgroundColor": {
+      "type": "string",
+      "default": "#ffffff"
+    },
+    "accentColor": {
+      "type": "string",
+      "default": "#0073aa"
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"],
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./editor.css",
+  "style": "file:./style.css"
+}

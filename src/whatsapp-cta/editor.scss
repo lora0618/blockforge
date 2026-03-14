@@ -1,0 +1,149 @@
+// WhatsApp CTA Block - Editor-Only Styles
+
+.blockforge-whatsapp-cta-editor {
+	padding: 2rem;
+	background: #f9fafb;
+	border: 2px dashed #d1d5db;
+	border-radius: 8px;
+	margin: 2rem 0;
+
+	&__preview {
+		text-align: center;
+	}
+
+	&__info {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 1rem;
+		margin-bottom: 2rem;
+		padding: 1rem;
+		background: white;
+		border-radius: 8px;
+		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+		svg {
+			width: 40px;
+			height: 40px;
+			color: #25D366;
+			flex-shrink: 0;
+		}
+
+		h3 {
+			margin: 0 0 0.5rem 0;
+			font-size: 1.125rem;
+			font-weight: 600;
+			color: #1f2937;
+		}
+
+		p {
+			margin: 0;
+			font-size: 0.875rem;
+			color: #6b7280;
+			line-height: 1.5;
+		}
+	}
+
+	&__settings {
+		margin-top: 0.5rem !important;
+		font-size: 0.8125rem !important;
+		color: #9ca3af !important;
+	}
+
+	.blockforge-whatsapp-cta {
+		position: relative !important;
+		display: inline-flex !important;
+		bottom: auto !important;
+		left: auto !important;
+		right: auto !important;
+
+		&__button {
+			cursor: default;
+			pointer-events: none;
+
+			&::after {
+				content: 'Preview';
+				position: absolute;
+				top: -25px;
+				left: 50%;
+				transform: translateX(-50%);
+				font-size: 0.7rem;
+				color: #6b7280;
+				background: white;
+				padding: 0.25rem 0.5rem;
+				border-radius: 4px;
+				white-space: nowrap;
+				box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+			}
+		}
+
+		&__tooltip {
+			opacity: 0.7 !important;
+			visibility: visible !important;
+			transform: translateY(0) !important;
+		}
+	}
+}
+
+// Inspector Controls styling
+.blockforge-whatsapp-cta-inspector {
+	.components-panel__body {
+		&-title {
+			font-weight: 600;
+		}
+	}
+
+	.components-base-control {
+		margin-bottom: 1.5rem;
+	}
+
+	.components-textarea-control {
+		textarea {
+			font-size: 0.9rem;
+			line-height: 1.5;
+		}
+	}
+
+	.components-range-control {
+		.components-base-control__field {
+			display: flex;
+			align-items: center;
+			gap: 1rem;
+		}
+	}
+
+	.components-color-picker {
+		margin-top: 0.5rem;
+	}
+}
+
+// Block preview in inserter
+.block-editor-block-preview__container {
+	.blockforge-whatsapp-cta-editor {
+		padding: 1rem;
+		margin: 0;
+
+		&__info {
+			display: none;
+		}
+
+		.blockforge-whatsapp-cta__button::after {
+			display: none;
+		}
+	}
+}
+
+// Notice about fixed positioning
+.editor-styles-wrapper {
+	.blockforge-whatsapp-cta-editor::before {
+		content: 'WhatsApp CTA Block - Will float on frontend';
+		display: block;
+		text-align: center;
+		font-size: 0.75rem;
+		color: #25D366;
+		text-transform: uppercase;
+		letter-spacing: 1px;
+		margin-bottom: 1rem;
+		font-weight: 600;
+	}
+}

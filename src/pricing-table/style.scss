@@ -1,0 +1,229 @@
+// Pricing Table Block - Frontend & Editor Styles
+// CSS Variables with --bf- prefix
+
+:root {
+	--bf-pricing-bg: #ffffff;
+	--bf-pricing-accent: #0073aa;
+	--bf-pricing-border: #e0e0e0;
+	--bf-pricing-highlight: #f0f7ff;
+	--bf-pricing-shadow: rgba(0, 0, 0, 0.1);
+	--bf-pricing-text: #333333;
+	--bf-pricing-text-light: #666666;
+	--bf-pricing-radius: 12px;
+	--bf-pricing-spacing: 1.5rem;
+}
+
+.blockforge-pricing-table {
+	padding: var(--bf-pricing-spacing) 0;
+
+	&__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		gap: 2rem;
+		max-width: 1200px;
+		margin: 0 auto;
+		padding: 0 1rem;
+
+		@media (min-width: 768px) {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+
+	&__plan {
+		background: var(--bf-pricing-bg);
+		border: 2px solid var(--bf-pricing-border);
+		border-radius: var(--bf-pricing-radius);
+		padding: 2rem 1.5rem;
+		position: relative;
+		transition: all 0.3s ease;
+		display: flex;
+		flex-direction: column;
+
+		&:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 10px 30px var(--bf-pricing-shadow);
+			border-color: var(--bf-pricing-accent);
+		}
+
+		&--highlighted {
+			border-color: var(--bf-pricing-accent);
+			border-width: 3px;
+			background: var(--bf-pricing-highlight);
+			box-shadow: 0 5px 20px var(--bf-pricing-shadow);
+
+			&:hover {
+				box-shadow: 0 15px 40px var(--bf-pricing-shadow);
+			}
+		}
+	}
+
+	&__badge {
+		position: absolute;
+		top: -12px;
+		left: 50%;
+		transform: translateX(-50%);
+		background: var(--bf-pricing-accent);
+		color: white;
+		padding: 0.25rem 1rem;
+		border-radius: 20px;
+		font-size: 0.75rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.5px;
+		white-space: nowrap;
+	}
+
+	&__header {
+		text-align: center;
+		margin-bottom: 2rem;
+		padding-bottom: 1.5rem;
+		border-bottom: 2px solid var(--bf-pricing-border);
+	}
+
+	&__title {
+		font-size: 1.75rem;
+		font-weight: 700;
+		margin: 0 0 1rem 0;
+		color: var(--bf-pricing-text);
+	}
+
+	&__price {
+		display: flex;
+		align-items: baseline;
+		justify-content: center;
+		gap: 0.25rem;
+		flex-wrap: wrap;
+	}
+
+	&__currency {
+		font-size: 1.25rem;
+		font-weight: 600;
+		color: var(--bf-pricing-accent);
+	}
+
+	&__amount {
+		font-size: 2.5rem;
+		font-weight: 700;
+		color: var(--bf-pricing-accent);
+		line-height: 1;
+	}
+
+	&__period {
+		font-size: 0.875rem;
+		color: var(--bf-pricing-text-light);
+		align-self: flex-end;
+		margin-bottom: 0.5rem;
+	}
+
+	&__features {
+		list-style: none;
+		padding: 0;
+		margin: 0 0 2rem 0;
+		flex-grow: 1;
+	}
+
+	&__feature {
+		padding: 0.75rem 0;
+		display: flex;
+		align-items: flex-start;
+		gap: 0.75rem;
+		color: var(--bf-pricing-text);
+		font-size: 0.9375rem;
+		line-height: 1.5;
+		border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+
+		&:last-child {
+			border-bottom: none;
+		}
+	}
+
+	&__checkmark {
+		color: var(--bf-pricing-accent);
+		font-weight: 700;
+		font-size: 1.25rem;
+		flex-shrink: 0;
+	}
+
+	&__cta {
+		display: block;
+		width: 100%;
+		padding: 1rem 2rem;
+		background: var(--bf-pricing-accent);
+		color: white;
+		text-align: center;
+		text-decoration: none;
+		border-radius: calc(var(--bf-pricing-radius) / 2);
+		font-weight: 600;
+		font-size: 1rem;
+		transition: all 0.3s ease;
+		border: 2px solid var(--bf-pricing-accent);
+
+		&:hover {
+			background: white;
+			color: var(--bf-pricing-accent);
+			transform: translateY(-2px);
+			box-shadow: 0 5px 15px var(--bf-pricing-shadow);
+		}
+
+		&:active {
+			transform: translateY(0);
+		}
+	}
+
+	// RTL Support
+	&.is-rtl {
+		direction: rtl;
+
+		.blockforge-pricing-table__feature {
+			flex-direction: row-reverse;
+			text-align: right;
+		}
+
+		.blockforge-pricing-table__price {
+			flex-direction: row-reverse;
+		}
+	}
+
+	&.is-ltr {
+		direction: ltr;
+
+		.blockforge-pricing-table__feature {
+			text-align: left;
+		}
+	}
+}
+
+// Responsive adjustments
+@media (max-width: 767px) {
+	.blockforge-pricing-table {
+		&__grid {
+			grid-template-columns: 1fr;
+			gap: 1.5rem;
+		}
+
+		&__plan {
+			padding: 1.5rem 1rem;
+		}
+
+		&__title {
+			font-size: 1.5rem;
+		}
+
+		&__amount {
+			font-size: 2rem;
+		}
+	}
+}
+
+// Print styles
+@media print {
+	.blockforge-pricing-table__plan {
+		break-inside: avoid;
+		box-shadow: none !important;
+		border: 1px solid #000 !important;
+	}
+
+	.blockforge-pricing-table__cta {
+		display: none;
+	}
+}

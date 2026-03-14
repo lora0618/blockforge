@@ -1,0 +1,134 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "blockforge/business-hours",
+  "version": "1.0.0",
+  "title": "Business Hours",
+  "category": "widgets",
+  "icon": "clock",
+  "description": "Display business hours with Shabbat support and Hebrew day names",
+  "keywords": ["hours", "time", "schedule", "shabbat", "hebrew"],
+  "textdomain": "blockforge",
+  "attributes": {
+    "hours": {
+      "type": "array",
+      "default": [
+        {
+          "day": "Sunday",
+          "dayHe": "ראשון",
+          "dayCode": "sun",
+          "open": "09:00",
+          "close": "17:00",
+          "closed": false
+        },
+        {
+          "day": "Monday",
+          "dayHe": "שני",
+          "dayCode": "mon",
+          "open": "09:00",
+          "close": "17:00",
+          "closed": false
+        },
+        {
+          "day": "Tuesday",
+          "dayHe": "שלישי",
+          "dayCode": "tue",
+          "open": "09:00",
+          "close": "17:00",
+          "closed": false
+        },
+        {
+          "day": "Wednesday",
+          "dayHe": "רביעי",
+          "dayCode": "wed",
+          "open": "09:00",
+          "close": "17:00",
+          "closed": false
+        },
+        {
+          "day": "Thursday",
+          "dayHe": "חמישי",
+          "dayCode": "thu",
+          "open": "09:00",
+          "close": "17:00",
+          "closed": false
+        },
+        {
+          "day": "Friday",
+          "dayHe": "שישי",
+          "dayCode": "fri",
+          "open": "09:00",
+          "close": "14:00",
+          "closed": false
+        },
+        {
+          "day": "Saturday",
+          "dayHe": "שבת",
+          "dayCode": "sat",
+          "open": "",
+          "close": "",
+          "closed": true
+        }
+      ]
+    },
+    "isRtl": {
+      "type": "boolean",
+      "default": false
+    },
+    "enableShabbat": {
+      "type": "boolean",
+      "default": true
+    },
+    "shabbatStartTime": {
+      "type": "string",
+      "default": "18:00"
+    },
+    "shabbatEndTime": {
+      "type": "string",
+      "default": "19:00"
+    },
+    "showStatus": {
+      "type": "boolean",
+      "default": true
+    },
+    "statusOpenText": {
+      "type": "string",
+      "default": "Open Now"
+    },
+    "statusOpenTextHe": {
+      "type": "string",
+      "default": "פתוח כעת"
+    },
+    "statusClosedText": {
+      "type": "string",
+      "default": "Closed Now"
+    },
+    "statusClosedTextHe": {
+      "type": "string",
+      "default": "סגור כעת"
+    },
+    "closedText": {
+      "type": "string",
+      "default": "Closed"
+    },
+    "closedTextHe": {
+      "type": "string",
+      "default": "סגור"
+    },
+    "accentColor": {
+      "type": "string",
+      "default": "#0073aa"
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"],
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./editor.css",
+  "style": "file:./style.css"
+}

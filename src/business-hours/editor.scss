@@ -1,0 +1,97 @@
+// Business Hours Block - Editor-Only Styles
+
+.editor-styles-wrapper,
+.block-editor-block-list__layout {
+	.blockforge-business-hours {
+		margin: 2rem 0;
+
+		&::before {
+			content: 'Business Hours Block';
+			display: block;
+			text-align: center;
+			font-size: 0.75rem;
+			color: #666;
+			text-transform: uppercase;
+			letter-spacing: 1px;
+			margin-bottom: 1rem;
+			opacity: 0.6;
+		}
+
+		&__row {
+			&.is-today {
+				position: relative;
+
+				&::after {
+					content: 'Today';
+					position: absolute;
+					right: 1rem;
+					top: 50%;
+					transform: translateY(-50%);
+					font-size: 0.7rem;
+					background: var(--bf-hours-accent);
+					color: white;
+					padding: 0.125rem 0.5rem;
+					border-radius: 10px;
+					opacity: 0.7;
+				}
+			}
+		}
+
+		// RTL adjustments for editor
+		&.is-rtl {
+			.blockforge-business-hours__row.is-today::after {
+				right: auto;
+				left: 1rem;
+			}
+		}
+	}
+}
+
+// Inspector Controls styling
+.blockforge-business-hours-inspector {
+	.components-panel__body {
+		&-title {
+			font-weight: 600;
+		}
+	}
+
+	.components-base-control {
+		margin-bottom: 1.5rem;
+	}
+
+	.components-toggle-control {
+		.components-base-control__field {
+			margin-bottom: 0;
+		}
+	}
+}
+
+// Time input styling
+.blockforge-business-hours-time-input {
+	input[type="time"] {
+		width: 100%;
+		padding: 0.5rem;
+		border: 1px solid #ddd;
+		border-radius: 4px;
+		font-size: 0.9rem;
+
+		&:focus {
+			border-color: var(--bf-hours-accent);
+			outline: none;
+			box-shadow: 0 0 0 1px var(--bf-hours-accent);
+		}
+	}
+}
+
+// Block preview in inserter
+.block-editor-block-preview__container {
+	.blockforge-business-hours {
+		&::before {
+			display: none;
+		}
+
+		&__row.is-today::after {
+			display: none;
+		}
+	}
+}

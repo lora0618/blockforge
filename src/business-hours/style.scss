@@ -1,0 +1,176 @@
+// Business Hours Block - Frontend & Editor Styles
+
+:root {
+	--bf-hours-accent: #0073aa;
+	--bf-hours-bg: #ffffff;
+	--bf-hours-border: #e0e0e0;
+	--bf-hours-text: #333333;
+	--bf-hours-text-light: #666666;
+	--bf-hours-radius: 8px;
+	--bf-hours-spacing: 1rem;
+	--bf-hours-open: #10b981;
+	--bf-hours-closed: #ef4444;
+}
+
+.blockforge-business-hours {
+	background: var(--bf-hours-bg);
+	border: 1px solid var(--bf-hours-border);
+	border-radius: var(--bf-hours-radius);
+	padding: var(--bf-hours-spacing);
+	max-width: 500px;
+	margin: 0 auto;
+
+	&__status {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 1rem;
+		margin-bottom: 1rem;
+		border-radius: calc(var(--bf-hours-radius) / 2);
+		font-weight: 600;
+		font-size: 1rem;
+
+		&--open {
+			background-color: rgba(16, 185, 129, 0.1);
+			color: var(--bf-hours-open);
+		}
+
+		&--closed {
+			background-color: rgba(239, 68, 68, 0.1);
+			color: var(--bf-hours-closed);
+		}
+	}
+
+	&__status-indicator {
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+		flex-shrink: 0;
+		animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+		.blockforge-business-hours__status--open & {
+			background-color: var(--bf-hours-open);
+		}
+
+		.blockforge-business-hours__status--closed & {
+			background-color: var(--bf-hours-closed);
+			animation: none;
+		}
+	}
+
+	&__status-text {
+		font-size: 0.95rem;
+	}
+
+	&__list {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+
+	&__row {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 0.75rem 1rem;
+		border-radius: calc(var(--bf-hours-radius) / 2);
+		transition: background-color 0.2s ease;
+
+		&:hover {
+			background-color: rgba(0, 0, 0, 0.02);
+		}
+
+		&.is-today {
+			background-color: rgba(0, 115, 170, 0.05);
+			border-left: 3px solid var(--bf-hours-accent);
+			padding-left: calc(1rem - 3px);
+			font-weight: 600;
+		}
+	}
+
+	&__day {
+		color: var(--bf-hours-text);
+		font-weight: 500;
+		font-size: 0.9375rem;
+	}
+
+	&__time {
+		color: var(--bf-hours-text-light);
+		font-size: 0.875rem;
+		font-variant-numeric: tabular-nums;
+	}
+
+	&__shabbat-note {
+		margin-top: 1rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--bf-hours-border);
+		color: var(--bf-hours-text-light);
+		font-size: 0.8125rem;
+		font-style: italic;
+		text-align: center;
+	}
+
+	// RTL Support
+	&.is-rtl {
+		direction: rtl;
+
+		.blockforge-business-hours__row {
+			&.is-today {
+				border-left: none;
+				border-right: 3px solid var(--bf-hours-accent);
+				padding-left: 1rem;
+				padding-right: calc(1rem - 3px);
+			}
+		}
+
+		.blockforge-business-hours__status {
+			flex-direction: row-reverse;
+		}
+	}
+
+	&.is-ltr {
+		direction: ltr;
+	}
+}
+
+// Pulse animation for open status
+@keyframes pulse {
+	0%, 100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.5;
+	}
+}
+
+// Responsive adjustments
+@media (max-width: 767px) {
+	.blockforge-business-hours {
+		max-width: 100%;
+
+		&__row {
+			padding: 0.625rem 0.75rem;
+		}
+
+		&__day,
+		&__time {
+			font-size: 0.875rem;
+		}
+	}
+}
+
+// Print styles
+@media print {
+	.blockforge-business-hours {
+		border: 1px solid #000 !important;
+		box-shadow: none !important;
+
+		&__status {
+			display: none;
+		}
+
+		&__status-indicator {
+			animation: none !important;
+		}
+	}
+}

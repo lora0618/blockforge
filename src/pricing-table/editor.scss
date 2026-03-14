@@ -1,0 +1,87 @@
+// Pricing Table Block - Editor-Only Styles
+
+.editor-styles-wrapper,
+.block-editor-block-list__layout {
+	.blockforge-pricing-table {
+		// Add some spacing in the editor
+		margin: 2rem 0;
+
+		// Make the block stand out in the editor
+		&::before {
+			content: 'Pricing Table Block';
+			display: block;
+			text-align: center;
+			font-size: 0.75rem;
+			color: #666;
+			text-transform: uppercase;
+			letter-spacing: 1px;
+			margin-bottom: 1rem;
+			opacity: 0.6;
+		}
+
+		// Prevent overflow in editor
+		&__grid {
+			overflow: visible;
+		}
+
+		// Make links non-clickable in editor
+		&__cta {
+			pointer-events: none;
+			cursor: default;
+			position: relative;
+
+			&::after {
+				content: '(WhatsApp Link - Click Preview to Test)';
+				position: absolute;
+				bottom: -1.5rem;
+				left: 50%;
+				transform: translateX(-50%);
+				font-size: 0.7rem;
+				color: #666;
+				white-space: nowrap;
+				opacity: 0;
+				transition: opacity 0.3s ease;
+			}
+
+			&:hover::after {
+				opacity: 1;
+			}
+		}
+
+		// Highlight the selected plan in editor
+		&__plan {
+			&.is-selected {
+				outline: 2px solid var(--bf-pricing-accent);
+				outline-offset: 2px;
+			}
+		}
+	}
+}
+
+// Inspector Controls styling
+.blockforge-pricing-table-inspector {
+	.components-panel__body-title {
+		font-weight: 600;
+	}
+
+	.components-base-control {
+		margin-bottom: 1.5rem;
+	}
+
+	.components-color-picker {
+		margin-top: 0.5rem;
+	}
+}
+
+// Block preview in inserter
+.block-editor-block-preview__container {
+	.blockforge-pricing-table {
+		&::before {
+			display: none;
+		}
+
+		&__cta::after {
+			display: none;
+		}
+	}
+}

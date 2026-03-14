@@ -1,0 +1,257 @@
+// WhatsApp CTA Block - Frontend & Editor Styles
+
+:root {
+	--bf-whatsapp-bg: #25D366;
+	--bf-whatsapp-hover: #128C7E;
+	--bf-whatsapp-shadow: rgba(37, 211, 102, 0.4);
+	--bf-whatsapp-bottom: 20px;
+	--bf-whatsapp-side: 20px;
+	--bf-whatsapp-size-small: 50px;
+	--bf-whatsapp-size-medium: 60px;
+	--bf-whatsapp-size-large: 70px;
+	--bf-whatsapp-z-index: 9999;
+}
+
+.blockforge-whatsapp-cta {
+	position: fixed;
+	z-index: var(--bf-whatsapp-z-index);
+	
+	&--bottom-right {
+		bottom: var(--bf-whatsapp-bottom);
+		right: var(--bf-whatsapp-side);
+	}
+
+	&--bottom-left {
+		bottom: var(--bf-whatsapp-bottom);
+		left: var(--bf-whatsapp-side);
+	}
+
+	&__button {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--bf-whatsapp-size-medium);
+		height: var(--bf-whatsapp-size-medium);
+		background-color: var(--bf-whatsapp-bg);
+		border-radius: 50%;
+		color: white;
+		text-decoration: none;
+		box-shadow: 0 4px 12px var(--bf-whatsapp-shadow);
+		transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+		position: relative;
+
+		svg {
+			width: 28px;
+			height: 28px;
+			transition: transform 0.3s ease;
+		}
+
+		&:hover {
+			background-color: var(--bf-whatsapp-hover);
+			transform: scale(1.1);
+			box-shadow: 0 6px 20px var(--bf-whatsapp-shadow);
+
+			svg {
+				transform: scale(1.1);
+			}
+
+			.blockforge-whatsapp-cta__tooltip {
+				opacity: 1;
+				visibility: visible;
+				transform: translateY(0);
+			}
+		}
+
+		&:active {
+			transform: scale(0.95);
+		}
+	}
+
+	&__tooltip {
+		position: absolute;
+		bottom: calc(100% + 12px);
+		left: 50%;
+		transform: translateX(-50%) translateY(5px);
+		background-color: #1f2937;
+		color: white;
+		padding: 0.5rem 1rem;
+		border-radius: 8px;
+		font-size: 0.875rem;
+		font-weight: 500;
+		white-space: nowrap;
+		opacity: 0;
+		visibility: hidden;
+		transition: all 0.3s ease;
+		pointer-events: none;
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+		&::after {
+			content: '';
+			position: absolute;
+			top: 100%;
+			left: 50%;
+			transform: translateX(-50%);
+			border: 6px solid transparent;
+			border-top-color: #1f2937;
+		}
+	}
+
+	// Size variants
+	&--small {
+		.blockforge-whatsapp-cta__button {
+			width: var(--bf-whatsapp-size-small);
+			height: var(--bf-whatsapp-size-small);
+
+			svg {
+				width: 22px;
+				height: 22px;
+			}
+		}
+	}
+
+	&--medium {
+		.blockforge-whatsapp-cta__button {
+			width: var(--bf-whatsapp-size-medium);
+			height: var(--bf-whatsapp-size-medium);
+
+			svg {
+				width: 28px;
+				height: 28px;
+			}
+		}
+	}
+
+	&--large {
+		.blockforge-whatsapp-cta__button {
+			width: var(--bf-whatsapp-size-large);
+			height: var(--bf-whatsapp-size-large);
+
+			svg {
+				width: 34px;
+				height: 34px;
+			}
+		}
+	}
+
+	// Pulse animation
+	&--pulse {
+		.blockforge-whatsapp-cta__button {
+			animation: whatsappPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+			&::before {
+				content: '';
+				position: absolute;
+				top: 0;
+				left: 0;
+				right: 0;
+				bottom: 0;
+				border-radius: 50%;
+				border: 2px solid var(--bf-whatsapp-bg);
+				animation: whatsappRipple 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+			}
+		}
+	}
+
+	// Visibility controls
+	&[data-show-mobile="false"] {
+		@media (max-width: 767px) {
+			display: none !important;
+		}
+	}
+
+	&[data-show-desktop="false"] {
+		@media (min-width: 768px) {
+			display: none !important;
+		}
+	}
+}
+
+// Pulse animation keyframes
+@keyframes whatsappPulse {
+	0%, 100% {
+		box-shadow: 0 4px 12px var(--bf-whatsapp-shadow);
+	}
+	50% {
+		box-shadow: 0 4px 20px var(--bf-whatsapp-shadow);
+	}
+}
+
+@keyframes whatsappRipple {
+	0% {
+		transform: scale(1);
+		opacity: 1;
+	}
+	100% {
+		transform: scale(1.5);
+		opacity: 0;
+	}
+}
+
+// Mobile optimizations
+@media (max-width: 767px) {
+	.blockforge-whatsapp-cta {
+		&--bottom-right,
+		&--bottom-left {
+			bottom: 15px;
+		}
+
+		&--bottom-right {
+			right: 15px;
+		}
+
+		&--bottom-left {
+			left: 15px;
+		}
+
+		&__tooltip {
+			font-size: 0.8125rem;
+			padding: 0.4rem 0.75rem;
+		}
+
+		// Reduce size on mobile
+		&--large {
+			.blockforge-whatsapp-cta__button {
+				width: var(--bf-whatsapp-size-medium);
+				height: var(--bf-whatsapp-size-medium);
+
+				svg {
+					width: 28px;
+					height: 28px;
+				}
+			}
+		}
+	}
+}
+
+// Print styles
+@media print {
+	.blockforge-whatsapp-cta {
+		display: none !important;
+	}
+}
+
+// Accessibility
+@media (prefers-reduced-motion: reduce) {
+	.blockforge-whatsapp-cta {
+		&__button,
+		&__tooltip {
+			transition: none !important;
+			animation: none !important;
+		}
+
+		&--pulse .blockforge-whatsapp-cta__button {
+			animation: none !important;
+
+			&::before {
+				display: none;
+			}
+		}
+	}
+}
+
+// High contrast mode
+@media (prefers-contrast: high) {
+	.blockforge-whatsapp-cta__button {
+		border: 2px solid white;
+	}
+}
